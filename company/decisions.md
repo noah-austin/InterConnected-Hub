@@ -35,6 +35,7 @@
 | 2026-12-22 | **Men's Precepts pilot approved.** Bryan Bailey gave Noah the green light after their meeting. Austin Ridge Men's Precepts becomes Interconnected's first pilot. Austin Ridge stays Noah's personal lane. | Noah |
 | 2026-12-22 | **Men's Precepts is a standalone project.** Its own private repo, Claude Code sessions and hosting, focused on Noah's group and church for now. Real member data never goes in this public brain repo. | Noah |
 | 2026-12-22 | **Men's Precepts hosting: one rented server with Claude Code on it** (Noah's choice over a managed host, after hearing the tradeoffs). Nightly backups, plus one before any major change, go encrypted to a folder in the Interconnected Google Drive. Code lives in a private GitHub repo. Safeguards to set up: staging and production kept apart on the box, production changes only on Noah's OK, backup runs before every deploy, Claude runs as a limited user. | Noah |
+| 2026-12-22 | **Men's Precepts: no GitHub repo.** The code lives on the server only, kept with local version history there, and is included in the encrypted Google Drive backups. (Noah, after hearing the case for a repo.) | Noah |
 | standing | Feedback governance: collect for a week, act on patterns of 3+, treat single opinions as taste unless strategically compelling. Noah's wife is the visual taste check ("premium, not busy"). | Noah |
 | standing | Detailed financial projections are deferred until field pricing and dev quotes exist. Nothing produced is legal or investment advice. | Noah |
 

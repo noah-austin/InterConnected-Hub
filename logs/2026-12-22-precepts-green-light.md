@@ -7,3 +7,4 @@
 **Later (same day):** Noah decided to run Men's Precepts as a standalone project (own repo, sessions, hosting). Recorded in direction 4d and decisions. Advised on setup: private GitHub repo, Claude Code cloud sessions on that repo (no self-managed server), app on Railway with staging and production plus Postgres, and an email provider for sign-in links.
 - Scope note (Dec 22): it may go to all 22 Men's Precepts groups, 15–30 men each (about 400–600 men). Added to direction 4d.
 - Hosting decided (Dec 22): one rented server with Claude Code installed; nightly and pre-change encrypted backups to the Interconnected Google Drive. Recorded in decisions and direction 4d, with the safeguards that go with it.
+- No repo (Dec 22): Noah chose server plus backups only. Gave Noah a plain-language draft of the setup instructions to refine before writing the server version.
