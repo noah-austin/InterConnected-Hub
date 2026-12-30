@@ -10,3 +10,4 @@
 - No repo (Dec 22): Noah chose server plus backups only. Gave Noah a plain-language draft of the setup instructions to refine before writing the server version.
 - Dec 30: sent Noah the demo file (index.html) to hand to the new server, and walked him through creating the DigitalOcean droplet and installing Claude Code (steps checked against the current Claude Code docs: native installer, headless login, tmux, Remote Control).
 - Dec 30: wrote the handover doc for the server's Claude: work/product/precepts-handover.md (current decisions only, server rules, build order, open questions). The server downloads it from the public repo.
+- Dec 30: the server is running; Claude Code is installed as noah in ~/bible-study-web-app and connected to Noah's Claude app via Remote Control. Direction 4d updated: development moves to that session.
