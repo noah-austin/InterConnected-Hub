@@ -41,11 +41,9 @@ A real app for **Men's Precepts at Austin Ridge Bible Church** (Austin, TX): an 
 - A man in more than one group switches groups from the header. Everyone else never sees a group switcher.
 - With 22 groups, the coordinator's switcher becomes a searchable list.
 
-**Sign-in:**
-- Sign-in is by an emailed link, with no passwords.
-- The first time, a welcome step confirms name and cell. The group is shown read-only, since only leaders change groups. It also asks "Join the weekly prayer chain?" with **No** preselected.
-- After the first time, signing in skips the welcome step.
-- Men get added by their leader, by email invite or a roster spreadsheet.
+**Sign-in: NOT DECIDED YET.** Noah hasn't chosen how men sign in (the demo shows an emailed link, but that's only a mock-up). Don't build sign-in until he picks; lay out the options for him in plain words when you get there.
+- Decided: the first time, a welcome step confirms name and cell. The group is shown read-only, since only leaders change groups. It also asks "Join the weekly prayer chain?" with **No** preselected. After the first time, it's skipped.
+- Decided: men get added by their leader (for example from a roster spreadsheet). How the invite reaches them depends on the sign-in choice.
 
 **Tabs:** This Week · Announcements · Feed · Prayer Chain · Files. Private messages live behind the chat icon in the header, and the profile behind the avatar.
 
@@ -57,7 +55,7 @@ A real app for **Men's Precepts at Austin Ridge Bible Church** (Austin, TX): an 
 - A week with no lesson shows "No class this week · Next class: Sat, Dec 5 · Lesson 8…" and no meeting row.
 
 **Announcements:**
-- Leaders post to their group or to all groups, and every announcement is also emailed.
+- Leaders post to their group or to all groups. (Whether announcements are also emailed is not decided; see Email in section 4.)
 - **One pinned announcement per group.** Pinning one unpins the previous one for that group only.
 - Leaders can unpin, and can delete with a confirm step.
 - Members see no buttons.
@@ -80,7 +78,7 @@ A real app for **Men's Precepts at Austin Ridge Bible Church** (Austin, TX): an 
 - **Joins and leaves wait for Sunday.** A joining man sees "You're in, starting Sunday, [date]." A leaving man keeps this week's call.
 - **Remove from group** (leader, in Manage) takes effect immediately and **closes the gap**: the man who was calling him calls the man he would have called, until Sunday, and only those two get notified. If closing the gap would leave a man calling himself (tiny chains only), rebuild the chain instead.
 - **Every man is always accounted for:** each man calls exactly one other man and is called by exactly one.
-- **Notifications:** push notification, or **email if he hasn't turned notifications on**. There's no texting system. The Call and Text buttons just open his own phone apps.
+- **Notifications:** push notification. Whether email is the fallback for men who haven't turned notifications on is not decided (see Email in section 4). There's no texting system. The Call and Text buttons just open his own phone apps.
 - **Privacy:** a man's number goes only to the man who calls him each week, and to his leaders.
 
 **Lesson schedule** (the coordinator's "Lessons" button on the Files tab):
@@ -95,7 +93,7 @@ A real app for **Men's Precepts at Austin Ridge Bible Church** (Austin, TX): an 
 **Files:** grouped by lesson, newest lesson first. Leaders add files (choosing the lesson and the audience: this group or all groups) and can delete a file with a confirm step.
 
 **Manage group** (leaders; from the Feed strip, or "Manage prayer chain" on the Prayer Chain tab):
-- Invite by email.
+- Add a man (how the invite reaches him depends on the sign-in choice).
 - Every man listed with his number and a prayer chain chip (In prayer chain / Joins Sunday / Leaves Sunday / Not in chain).
 - "Remove" with a confirm step.
 - The leader is listed with a Leader tag.
@@ -104,15 +102,7 @@ A real app for **Men's Precepts at Austin Ridge Bible Church** (Austin, TX): an 
 
 **Private messages:** one-to-one. **Leaders can't read them.**
 
-## 4. Product rules (from Interconnected; apply here too)
-
-- No algorithmic feed, no rankings, streaks, scores or attendance tracking, no pressure nudges.
-- No AI moderation: people moderate, by deleting and removing.
-- Emoji-free, icon-based UI. Light mode only.
-- Simplicity is the test for every addition. Noah's wife is the taste check: "premium, not busy."
-- Sample-data honesty: never claim more than what's built.
-
-## 5. How the server is run (Noah's decisions)
+## 4. How the server is run (Noah's decisions)
 
 - **Everything runs on this one DigitalOcean server** (Ubuntu 24.04, 2 CPU / 4 GB). Claude Code runs here as the user `noah`, never as root.
 - **There's no GitHub or any other remote repo.** Keep change history locally (for example git on the server) so any change can be undone, and include the code and its history in the backups.
@@ -125,37 +115,39 @@ A real app for **Men's Precepts at Austin Ridge Bible Church** (Austin, TX): an 
   - **practice a restore before launch, and monthly after that**
   - DigitalOcean's own weekly droplet backups are a second safety net (Noah may still need to turn them on)
 - **Ask Noah before you:** touch production, delete data, send email or notifications to real people, or install anything new.
-- **Secrets** (email service key, Google Drive access, and so on) go in environment or config files outside the code, never in code or anywhere public.
+- **Secrets** (Google Drive access, any service keys, and so on) go in environment or config files outside the code, never in code or anywhere public.
 - **Real members' data is private.** Names, phone numbers, emails and messages never go in code, logs Noah might share, or anything public.
 - **A weekly scheduled job** runs the Sunday-morning switch-over: the new lesson, the prayer chain rotation (applying pending joins and leaves), and notifying every man.
-- **Email:** sign-in links and announcement emails need a sending service (Noah's preference was Resend or Postmark; he creates the account). Expect about 500 emails per all-groups announcement at full scale, which is past most free tiers.
-- **Phone notifications:** web push from an installable web app (added to the home screen). No app store. Email is the fallback.
+- **Email: NOT DECIDED YET.** Noah hasn't decided whether the app sends email at all (sign-in links, announcement emails, a fallback for notifications) or which service. Don't set up an email service until he decides. If he chooses email, it needs a sending service he creates the account for, and a full all-groups announcement at scale is about 500 emails, past most free tiers.
+- **Phone notifications:** web push from an installable web app (added to the home screen). No app store. Fallback for men without notifications: not decided.
 - **Web address:** to be decided. Likely something like `precepts.joininterconnected.com`. Noah adds the DNS record in Squarespace and must touch nothing else there (the email records must not change).
 - **Hardening still to do** (Noah set up the basics by hand): switch login to SSH keys and turn off password login, automatic security updates, keep the firewall to SSH plus web, HTTPS. The server currently has password login; fix that early.
 
-## 6. Suggested build order (Noah can change it)
+## 5. Suggested build order (Noah can change it)
 
 1. Server setup: hardening, web server with HTTPS, database, staging and production, backups to Drive and a tested restore.
-2. Sign-in by email link, profiles.
+2. Sign-in (method to be decided with Noah first), profiles.
 3. Ministry, groups and leaders, roster import from a spreadsheet.
 4. Group chat with threads.
 5. Announcements, with one pin per group.
 6. Prayer chain with the Sunday job.
 7. Lesson schedule and files.
-8. Notifications, with email fallback.
+8. Notifications (fallback to be decided).
 9. Pilot with Bryan's group(s) for about a month, then open to all 22 groups.
 
-## 7. Still open (ask Noah)
+## 6. Still open (ask Noah)
 
 - Keep or cut private messages?
 - Who coordinates all the groups? Can group leaders post to "All groups," or only the coordinator?
 - Real meeting times and places for each group, and the real lesson list.
 - Should leaders be able to post an announcement by sending an email?
 - Pilot start date, and which group(s).
-- Web address and email service.
+- **How men sign in** (emailed link, text code, password, or something else).
+- **Whether the app sends email at all**, and if so which service.
+- Web address.
 - Do they record lectures (audio files can be large; plan storage)?
 
-## 8. How to work with Noah
+## 7. How to work with Noah
 
 - Plain words, short. He's not technical, and he's usually on an iPad or phone.
 - Propose before building, and show him what changed in plain language.
