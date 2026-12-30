@@ -9,3 +9,4 @@
 - Hosting decided (Dec 22): one rented server with Claude Code installed; nightly and pre-change encrypted backups to the Interconnected Google Drive. Recorded in decisions and direction 4d, with the safeguards that go with it.
 - No repo (Dec 22): Noah chose server plus backups only. Gave Noah a plain-language draft of the setup instructions to refine before writing the server version.
 - Dec 30: sent Noah the demo file (index.html) to hand to the new server, and walked him through creating the DigitalOcean droplet and installing Claude Code (steps checked against the current Claude Code docs: native installer, headless login, tmux, Remote Control).
+- Dec 30: wrote the handover doc for the server's Claude: work/product/precepts-handover.md (current decisions only, server rules, build order, open questions). The server downloads it from the public repo.
